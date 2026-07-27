@@ -1,0 +1,119 @@
+site_name: Vehicle Rental — Guía de Usuario
+site_description: Documentación funcional completa del módulo de alquiler de vehículos (Sunsetrent) para Odoo 19
+site_url: https://cositt.github.io/documentacion_vehicle_rental/
+repo_url: https://github.com/cositt/documentacion_vehicle_rental
+repo_name: cositt/documentacion_vehicle_rental
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  language: es
+  icon:
+    logo: material/car-key
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+    - toc.follow
+
+plugins:
+  - search:
+      lang: es
+  - glightbox
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/cositt
+
+nav:
+  - Inicio: index.md
+  - Primeros pasos:
+      - Acceso y navegación: primeros-pasos/navegacion.md
+      - Glosario de estados: primeros-pasos/glosario.md
+  - Flota de vehículos:
+      - Alta y ficha de vehículo: flota/ficha-vehiculo.md
+      - Ubicación, categorías y estado: flota/ubicacion-categorias-estado.md
+      - Tarifas por vehículo: flota/tarifas-vehiculo.md
+      - Modelos de vehículo: flota/modelos.md
+  - Reservas:
+      - Disponibilidad: reservas/disponibilidad.md
+      - Reservar vehículo (individual): reservas/reservar-vehiculo.md
+      - Reserva múltiple: reservas/reserva-multiple.md
+      - Consultas de reserva (CRM): reservas/consultas-reserva.md
+      - Presupuesto a contrato: reservas/presupuesto-a-contrato.md
+  - Contratos:
+      - Ciclo de vida de un contrato: contratos/ciclo-de-vida.md
+      - Crear un contrato manual: contratos/crear-contrato.md
+      - Firma electrónica: contratos/firma-electronica.md
+      - Depósito de garantía: contratos/deposito.md
+      - Facturación: contratos/facturacion.md
+      - Ampliaciones (extensión): contratos/ampliaciones.md
+      - Contratos grupo: contratos/contratos-grupo.md
+      - Sustitución de vehículo: contratos/sustitucion-vehiculo.md
+      - Daños y rayones: contratos/danos-rayones.md
+      - Devolución y cierre: contratos/devolucion-cierre.md
+  - Tarifas y precios:
+      - Reglas de tarifas: tarifas/reglas-tarifas.md
+      - Tarifas de seguro: tarifas/tarifas-seguro.md
+      - Reglas de depósito: tarifas/reglas-deposito.md
+      - Políticas de cancelación: tarifas/politicas-cancelacion.md
+  - Mantenimiento:
+      - Horarios de mantenimiento: mantenimiento/horarios.md
+      - Solicitudes de mantenimiento: mantenimiento/solicitudes.md
+      - Gastos del vehículo: mantenimiento/gastos.md
+  - Reserva web pública:
+      - Flujo del cliente en la web: web-publica/flujo-cliente.md
+      - Pago online con Redsys: web-publica/pago-redsys.md
+  - Clientes:
+      - Ficha de cliente y documentos: clientes/documentos-cliente.md
+  - Panel (Dashboard): panel/dashboard.md
+  - Flujos completos paso a paso: flujos/index.md
+  - Preguntas frecuentes: faq.md
