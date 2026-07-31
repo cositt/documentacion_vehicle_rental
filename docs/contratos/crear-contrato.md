@@ -19,6 +19,18 @@ La forma más rápida de crear un contrato es a través del wizard **[Reservar V
 11. Guardar. El contrato queda en estado **Nueva**.
 12. Botón **"In Progress"** para activarlo → ver **[Ciclo de vida](ciclo-de-vida.md)**.
 
+## Elegir la tarifa
+
+Dentro de *Detalles del Alquiler*, además del **Tipo de Tarifa** (Estándar o FLEXIRENT) y el **Tipo de Alquiler**, hay dos campos que deciden el precio:
+
+- **Kilómetros Incluidos** — el paquete contratado. **Hay que elegirlo**; si queda vacío, el precio sale 0,00 €.
+- **Tramo de Duración** — se propone según las fechas y podés ajustarlo.
+
+Las opciones salen de la tabla de **[Reglas de tarifas](../tarifas/reglas-tarifas.md)**: solo se ofrecen los tramos que tengan tarifa cargada.
+
+!!! warning "Alquileres de más de 29 días"
+    Las tarifas estándar llegan hasta el tramo 21-29 días. Si el contrato dura más, el formulario avisa: corresponde una tarifa **FLEXIRENT**.
+
 ## Control de disponibilidad
 
 El bloque *Detalles del Vehículo* está pensado para que no puedas comprometer un coche que no esté libre. Mientras falte la **categoría** o alguna de las dos **fechas**, el campo *Vehículo* queda **bloqueado** y un aviso azul explica qué falta.
@@ -49,6 +61,7 @@ Es la misma lógica que aplica el wizard **[Reservar Vehículo](../reservas/rese
 | *"Please ensure that the Drop-off Date is greater than the Pick-up Date"* | Fecha final anterior o igual a la de inicio | Corregir fechas |
 | *"The selected driver must be one of the allowed employees."* | El conductor elegido no está vinculado a un empleado | Elegir otro conductor o vincularlo como empleado primero |
 | El campo *Vehículo* está en gris | Falta la categoría o alguna fecha | Completar Categoría del Vehículo, Fecha de inicio y Fecha final |
+| El precio queda en **0,00 €** | Falta elegir *Kilómetros Incluidos*, o no hay tarifa para esa combinación | Elegir el paquete de km; si sigue en cero, revisar la tabla de tarifas |
 | El desplegable de vehículos dice *"Sin registros"* | Ningún vehículo de esa categoría está libre en esas fechas | Revisar que haya vehículos en la categoría, que no estén en mantenimiento y que no tengan contrato En curso o reserva en borrador que solape |
 
 Ver también: **[Facturación](facturacion.md)**, **[Depósito de garantía](deposito.md)**, **[Firma electrónica](firma-electronica.md)**.

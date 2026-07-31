@@ -60,3 +60,14 @@ Los contratos **Devueltos** y **Cancelados** no bloquean: el coche ya volvió.
 ## "Amplié el contrato y quiero saber si cambia el precio"
 
 Sí. Al cambiar las fechas, el tramo de duración se recalcula y el precio por día se ajusta al que corresponde. Si en su momento pactaste un precio a mano (con su motivo de descuento), ese se respeta y no se pisa. Ver **[Reglas de tarifas](tarifas/reglas-tarifas.md)**.
+
+## "Hice el contrato a mano y el precio sale 0,00 €"
+
+Casi siempre falta elegir **Kilómetros Incluidos** en *Detalles del Alquiler*. Es el paquete de km contratado y no se puede deducir de las fechas, así que hay que indicarlo para que se aplique la tarifa.
+
+Si ya lo elegiste y sigue en cero, es que no hay ninguna tarifa cargada para esa combinación de categoría, tramo de km y tramo de duración. Ver **[Reglas de tarifas](tarifas/reglas-tarifas.md)**.
+
+## "El contrato dura más de 29 días"
+
+Las tarifas estándar llegan hasta el tramo 21-29 días. Para larga temporada corresponde **FLEXIRENT**, con sus paquetes de 30 días y km incluidos. El formulario del contrato lo avisa.
+

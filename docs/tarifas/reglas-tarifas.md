@@ -35,7 +35,23 @@ Botón **"Duplicar con Nuevas Fechas"** — abre una copia con todos los valores
 
 Tanto el wizard **[Reservar Vehículo](../reservas/reservar-vehiculo.md)** como la ficha del contrato buscan la tarifa con **el mismo criterio**: categoría del vehículo + tramo de kilómetros + tramo de duración + vigencia + activa.
 
-El tramo se deduce del contrato:
+### Los tramos se eligen en el contrato
+
+En la ficha del contrato, dentro de *Detalles del Alquiler*, hay dos campos que deciden la tarifa:
+
+- **Kilómetros Incluidos** — el paquete que le vendés al cliente: 100 / 350 / 500 / 650 / 850 Km o Sin límite. **Hay que elegirlo**: no se puede deducir de las fechas, es una decisión comercial.
+- **Tramo de Duración** — se propone según las fechas del contrato y podés ajustarlo.
+
+Las opciones que se ofrecen salen de esta misma tabla: solo aparecen los tramos que tengan alguna tarifa dada de alta. Si cargás un tramo nuevo, aparece solo en el contrato.
+
+!!! warning "Sin kilómetros elegidos no hay tarifa"
+    Si dejás vacío *Kilómetros Incluidos*, el precio queda en 0,00 €. Es el motivo más habitual de que un contrato creado a mano no tome la tarifa.
+
+Es el mismo criterio que usa el wizard **[Reservar Vehículo](../reservas/reservar-vehiculo.md)**, donde elegís esos mismos tramos en los filtros.
+
+### Cómo se deducen los tramos si no se eligen
+
+Para contratos que ya existían, o mientras no se eligen los campos de arriba, los tramos se deducen así:
 
 | Kilómetros del alquiler | Tramo |
 |---|---|
@@ -72,6 +88,10 @@ Ejemplo con *Tipo B – Furgoneta 22m³* y 350 km:
 
 !!! tip "Si pactaste un precio a mano, se respeta"
     Cuando cambiás el precio manualmente, el sistema te exige el **Motivo del Descuento/Modificación**. A partir de ahí el importe pactado no se pisa: aunque después alargues las fechas y cambie de tramo, se mantiene el que pusiste.
+
+### Alquileres de más de 29 días
+
+El tramo más largo de la tabla estándar es **21-29 días**. Un alquiler más largo se sale de esa tabla: el contrato lo avisa y corresponde cargar una tarifa **FLEXIRENT**, que es el producto pensado para larga temporada (paquetes de 30 días con km incluidos).
 
 !!! warning "Un precio en 0,00 € casi siempre significa que falta la tarifa"
     Si no existe una tarifa cargada para esa combinación de categoría, tramo de km y tramo de duración, el precio queda a cero y no se bloquea el formulario. Antes de cerrar el contrato, revisá que la combinación esté dada de alta en esta tabla.
