@@ -9,6 +9,19 @@ Menú **Solicitudes de mantenimiento** — muestra únicamente solicitudes vincu
 
 Vehículo asociado, horario de mantenimiento y próxima fecha calculada (todo de solo lectura), más los campos estándar de una solicitud de mantenimiento de Odoo.
 
+### Kilometraje en la Intervención
+
+Registra **con cuántos km entró el vehículo al taller**. Se propone la lectura de la ficha del vehículo y podés corregirla si el contador avanzó desde la última anotación. Solo aparece en solicitudes de un vehículo de flota.
+
+!!! info "No modifica el odómetro del vehículo"
+    El histórico de lecturas de la ficha lo alimenta la devolución del contrato. Acá solo queda constancia de con cuántos km entró cada vez, para poder seguir el historial del coche.
+
+## Requisitos para crearlas
+
+Desde la ficha del vehículo, el botón **"Crear Solicitud de Mantenimiento"** necesita que el vehículo tenga relleno el campo **Horario de Mantenimiento** — hace falta para calcular la fecha de la próxima revisión. Si está vacío, el botón avisa indicando en qué campo completarlo y no crea nada.
+
+El botón **"En mantenimiento"** de la ficha no funciona si el coche está alquilado en ese momento: el aviso indica **qué contrato** hay que devolver primero. Al volver del taller, *Operativo* lo devuelve al circuito y vuelve a ofrecerse al crear contratos y reservas.
+
 ## Cargar repuestos y servicios usados
 
 Pestaña **"Piezas y Servicios Usados"**:

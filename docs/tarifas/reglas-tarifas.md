@@ -33,11 +33,48 @@ Botón **"Duplicar con Nuevas Fechas"** — abre una copia con todos los valores
 
 ## Cómo se usa este precio
 
-- En el wizard **[Reservar Vehículo](../reservas/reservar-vehiculo.md)**, el precio mostrado busca una coincidencia **exacta** entre categoría + duración + km + tipo elegidos por vos en los filtros. Si no hay ninguna tarifa cargada con esa combinación exacta, muestra 0,00 €.
-- Dentro de la ficha del contrato, el precio automático (botón **"Recalcular Precio"**) usa un criterio más simple: toma la tarifa **Estándar** activa más reciente de la categoría del vehículo, sin mirar el rango de km/duración.
+Tanto el wizard **[Reservar Vehículo](../reservas/reservar-vehiculo.md)** como la ficha del contrato buscan la tarifa con **el mismo criterio**: categoría del vehículo + tramo de kilómetros + tramo de duración + vigencia + activa.
 
-!!! tip "Por qué puede haber una pequeña diferencia de precio entre el wizard y el contrato"
-    Son dos cálculos distintos con propósitos distintos: el wizard busca la tarifa exacta para lo que estás cotizando; el contrato, si necesitás recalcular después, toma la tarifa estándar vigente más reciente de esa categoría. En la práctica esto rara vez importa porque el precio que trae el wizard queda guardado en el contrato tal cual — el recálculo interno solo entra en juego si vos mismo pedís "Recalcular Precio".
+El tramo se deduce del contrato:
+
+| Kilómetros del alquiler | Tramo |
+|---|---|
+| hasta 100 | 100 Km |
+| hasta 350 | 350 Km |
+| hasta 500 | 500 Km |
+| hasta 650 | 650 Km |
+| hasta 850 | 850 Km |
+| más de 850 | Sin límite |
+
+| Duración | Tramo |
+|---|---|
+| medio día o menos | 4 horas |
+| hasta 2 días | 1-2 días |
+| hasta 5 días | 3-5 días |
+| hasta 10 días | 6-10 días |
+| hasta 20 días | 11-20 días |
+| más de 20 días | 21-29 días |
+
+La tarifa encontrada aparece como **Tarifa Aplicada** y su precio rellena **Alquiler / Día**.
+
+### Al cambiar las fechas cambia la tarifa
+
+El tramo se recalcula cada vez que tocás las fechas, y **el precio por día se ajusta al tramo que corresponde**. Alargar el alquiler abarata el día, que es justo para lo que está pensada la tabla.
+
+Ejemplo con *Tipo B – Furgoneta 22m³* y 350 km:
+
+| Duración | Tramo | Precio/día |
+|---|---|---|
+| 1 día | 1-2d | 135,00 € |
+| 4 días | 3-5d | 117,00 € |
+| 8 días | 6-10d | 105,00 € |
+| 15 días | 11-20d | 95,00 € |
+
+!!! tip "Si pactaste un precio a mano, se respeta"
+    Cuando cambiás el precio manualmente, el sistema te exige el **Motivo del Descuento/Modificación**. A partir de ahí el importe pactado no se pisa: aunque después alargues las fechas y cambie de tramo, se mantiene el que pusiste.
+
+!!! warning "Un precio en 0,00 € casi siempre significa que falta la tarifa"
+    Si no existe una tarifa cargada para esa combinación de categoría, tramo de km y tramo de duración, el precio queda a cero y no se bloquea el formulario. Antes de cerrar el contrato, revisá que la combinación esté dada de alta en esta tabla.
 
 FLEXIRENT solo aparece como opción elegible si la duración del contrato alcanza el mínimo de la tarifa FLEXIRENT más corta cargada para esa categoría; si no llega, el sistema lo revierte solo a Estándar.
 

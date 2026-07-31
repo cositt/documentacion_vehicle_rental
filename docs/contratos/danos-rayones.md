@@ -2,24 +2,38 @@
 
 Hay dos formas distintas de registrar daños en un vehículo, con propósitos distintos.
 
-## 1. Facturar un daño al devolver el contrato
+## 1. Registrar daños al devolver el vehículo
 
-Botón **"Damage Invoice"**, visible solo cuando el contrato está **Devuelto** y todavía no se facturó un daño en ese contrato.
+Lo habitual es hacerlo **dentro del asistente de devolución**: marcás *El vehículo presenta daños*, los señalás en el editor gráfico y los describís. Ver **[Devolución y cierre](devolucion-cierre.md)**.
 
-1. Se abre un formulario simple: **Descripción** del daño y **Importe**.
-2. Botón **"Create Invoice"** — genera la factura por ese importe y la **publica automáticamente** (a diferencia del resto de facturas del módulo, que quedan en borrador).
-3. El contrato queda marcado como "daño facturado", así que el botón no vuelve a aparecer.
+Para facturarlos hay dos momentos:
+
+- **En el acto**, si ya conocés el importe: escribilo en el asistente y marcá *Facturar los daños ahora*.
+- **Más adelante**, si falta el peritaje: confirmá la devolución con el importe en cero y, cuando llegue la valoración, abrí **Devoluciones de Vehículos** → la devolución → poné el importe → **Crear Factura de Daños**.
+
+!!! tip "El importe puede quedar a cero"
+    Confirmar con cero es la forma prevista de cerrar cuando la valoración llega después. El acta y el historial usan la redacción de *importe pendiente de valorar* en vez de afirmar un importe que no existe.
+
+El sistema no deja facturar dos veces los mismos daños: si la devolución ya tiene factura, avisa.
+
+También existe el botón **"Damage Invoice"** en el contrato devuelto, con un formulario simple de descripción e importe, que publica la factura automáticamente. Exige un importe mayor que cero.
 
 ## 2. Editor gráfico de daños ("pintar" sobre el vehículo)
 
-Pestaña **"Daños del Vehículo"** en el contrato → botón **"Abrir Editor de Daños"**. Se abre un lienzo interactivo donde podés:
+Se abre desde el asistente de devolución (**Marcar daños sobre imagen**), desde el asistente de sustitución, o desde la pestaña **"Daños del Vehículo"** del contrato (**Abrir Editor de Daños**). Es un lienzo interactivo donde podés:
 
 - Dibujar a mano libre (**Marcador**) o agregar **Texto** (con un cuadro para escribir la nota).
 - Borrar con la herramienta **Borrador**.
 - Elegir color (dos tonos predefinidos), grosor de línea y tamaño de fuente.
 - **Descargar** la imagen resultante, o **Guardar** para dejarla adjunta al contrato.
 
-Una vez guardada, la imagen queda visible en esa pestaña con opción de **"Limpiar Imagen"** para borrarla y empezar de nuevo.
+Una vez guardada, la imagen queda visible con opción de borrarla y empezar de nuevo.
+
+En el asistente de devolución, además:
+
+- Al salir del editor volvés al asistente con **todo lo tecleado intacto** — kilometraje, combustible, inspección, notas.
+- Con marcas ya guardadas, el botón se reemplaza por **Editar marcas**, que reabre el editor **con lo pintado** para añadir o borrar encima, y **Quitar marcas**, que empieza de cero.
+- El lápiz y la papelera propios de Odoo no aparecen sobre la imagen: usá esos dos botones.
 
 !!! info "Durante una sustitución de vehículo"
     El asistente de **[Sustitución de vehículo](sustitucion-vehiculo.md)** tiene su propia versión de este editor (con más herramientas: círculo, rectángulo, flecha, deshacer) para documentar el estado del vehículo que se retira y del que entra, por separado.

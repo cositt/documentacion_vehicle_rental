@@ -10,7 +10,7 @@ No hay ninguna [tarifa](tarifas/reglas-tarifas.md) cargada que coincida exactame
 
 ## "No me deja poner el vehículo en mantenimiento"
 
-Tiene un contrato **En curso**. Hay que devolverlo (botón "Return") antes de poder marcarlo En Mantenimiento. Ver **[Ubicación, categorías y estado](flota/ubicacion-categorias-estado.md)**.
+Tiene un contrato **En curso**. El aviso indica la referencia exacta del contrato: hay que devolverlo (botón "Devuelto") antes de poder marcarlo En Mantenimiento. Ver **[Ubicación, categorías y estado](flota/ubicacion-categorias-estado.md)**.
 
 ## "Me pide 'Motivo del Descuento' y no sé qué poner"
 
@@ -19,7 +19,7 @@ Cambiaste el precio del contrato a mano y quedó distinto al que el sistema calc
 ## "No me aparece el botón Cancel/Return en el contrato"
 
 - **"Cancel"** solo aparece con el contrato **En curso** (no en Nueva ni en Devuelto).
-- **"Return"** solo aparece **En curso** y con al menos una cuota de pago ya generada.
+- **"Devuelto"** solo aparece **En curso** y con al menos una cuota de pago ya generada. Y "Crear cuota" necesita antes una **forma de pago** elegida y que los cargos de alquiler sumen más de cero.
 
 Ver **[Ciclo de vida de un contrato](contratos/ciclo-de-vida.md)**.
 
@@ -46,3 +46,17 @@ Usá **[Ampliaciones](contratos/ampliaciones.md)**, no edites la fecha final dir
 ## "¿Cómo agrupo varios vehículos en una sola reserva/factura?"
 
 **[Reserva múltiple](reservas/reserva-multiple.md)** para crear todo de una, o **[Contratos grupo](contratos/contratos-grupo.md)** → "Añadir Vehículo" si el grupo ya existe.
+
+## "El campo Vehículo está bloqueado al crear un contrato"
+
+Falta la **categoría** o alguna de las dos **fechas**. Sin esos tres datos no se puede saber qué coches están libres. Ver **[Crear un contrato manual](contratos/crear-contrato.md)**.
+
+## "El desplegable de vehículos dice Sin registros"
+
+Ningún vehículo de esa categoría está libre en esas fechas. Revisá que haya vehículos en la categoría, que no estén en mantenimiento, y que no tengan un contrato **En curso** o una reserva en borrador que solape.
+
+Los contratos **Devueltos** y **Cancelados** no bloquean: el coche ya volvió.
+
+## "Amplié el contrato y quiero saber si cambia el precio"
+
+Sí. Al cambiar las fechas, el tramo de duración se recalcula y el precio por día se ajusta al que corresponde. Si en su momento pactaste un precio a mano (con su motivo de descuento), ese se respeta y no se pisa. Ver **[Reglas de tarifas](tarifas/reglas-tarifas.md)**.
